@@ -1,11 +1,15 @@
 import { fetchFeaturedRepos } from '@/lib/github';
 import { profile } from '@/data/profile';
 import { featuredRepos } from '@/data/featured-repos';
-import { projectMeta } from '@/data/project-meta';
+import { projectMeta, elCultoProject } from '@/data/project-meta';
 import ProjectCard from '@/components/ui/ProjectCard';
 
 export default async function Projects() {
   const repos = await fetchFeaturedRepos(profile.githubUsername, featuredRepos);
+  // El Culto's repo is private, so it can't come from the GitHub fetch above.
+  // Appended as a static card, independent of fetchFeaturedRepos and fallback-projects.ts,
+  // so it still renders during a GitHub API outage.
+  const elCultoIndex = repos.length;
 
   return (
     <section id="projects" className="px-6 py-24">
@@ -16,20 +20,17 @@ export default async function Projects() {
           <div className="flex-1 h-px bg-stroke"></div>
           <p className="text-sm text-text-muted sm:whitespace-nowrap">Production-deployed. Click any project to see the case study.</p>
         </div>
-        {repos.length === 0 ? (
-          <p className="text-muted-foreground">No projects to display.</p>
-        ) : (
-          <div className="flex flex-col gap-20">
-            {repos.map((repo, index) => (
-              <ProjectCard
-                key={repo.name}
-                {...repo}
-                {...projectMeta[repo.name]}
-                index={index}
-              />
-            ))}
-          </div>
-        )}
+        <div className="flex flex-col gap-20">
+          {repos.map((repo, index) => (
+            <ProjectCard
+              key={repo.name}
+              {...repo}
+              {...projectMeta[repo.name]}
+              index={index}
+            />
+          ))}
+          <ProjectCard {...elCultoProject} index={elCultoIndex} />
+        </div>
       </div>
     </section>
   );
