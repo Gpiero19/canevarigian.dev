@@ -1,6 +1,7 @@
 # Architecture: Personal Portfolio — Gian Canevari
 
 > Generated: 2026-06-25
+> Updated: 2026-10-28 — SPEC-01 (El Culto static project entry): §3 data files/types, ADR-017
 > Stack: Next.js 15 (App Router) · TypeScript · Tailwind CSS · shadcn/ui · Vercel
 
 ---
@@ -103,7 +104,7 @@ There is no database. All persistent content is TypeScript files committed to th
 | `src/data/profile.ts` | Single source of truth for personal content | `Profile` type |
 | `src/data/featured-repos.ts` | Ordered list of repo names to display | `string[]` |
 | `src/data/fallback-projects.ts` | Static snapshot of `GitHubRepo`-shaped data for featured repos | `GitHubRepo[]` |
-| `src/data/project-meta.ts` | Optional per-project overrides and case study links | `Record<string, ProjectMeta>` |
+| `src/data/project-meta.ts` | Two exports: `projectMeta`, the optional per-project overrides keyed by repo name, and `elCultoProject`, a fully static card entry for a project with no public GitHub repo (see ADR-017) | `Record<string, ProjectMeta>` and a single card-shaped object |
 | `src/data/changelog.ts` | Ordered list of site changelog entries (newest first) | `ChangelogEntry[]` |
 | `public/resume.pdf` | Downloadable resume | static binary asset |
 | `public/og-image.png` | Open Graph image (1200×630) | static image asset |
@@ -143,26 +144,42 @@ interface GitHubRepo {
 }
 ```
 
+`url` remains **required** on `GitHubRepo`: anything coming from the GitHub API always has an `html_url`. Only the `ProjectCard` prop type widens it, so a static entry can omit it:
+
+```typescript
+// src/components/ui/ProjectCard.tsx
+type Props = Omit<GitHubRepo, 'url'> & ProjectMeta & { url?: string; index: number };
+```
+
+The GitHub button in `ProjectCard` renders only when `url` is present. See ADR-017.
+
 **`ProjectMeta` type (defined in `src/types/project-meta.ts`)**
 
 ```typescript
+interface SecondaryLink {
+  label: string;      // visible text, e.g. "YouTube"
+  url: string;        // external URL
+  ariaLabel: string;  // descriptive accessible name, notes "opens in new tab"
+}
+
 interface ProjectMeta {
-  summary?: string;       // overrides GitHub description when present
-  caseStudyUrl?: string;  // external link or future internal page route
+  summary?: string;              // overrides GitHub description when present
+  caseStudyUrl?: string;         // external link or future internal page route
+  title?: string;                // overrides the repo name as the card heading
+  liveUrl?: string;              // primary button target
+  primaryLinkLabel?: string;     // label for the liveUrl button; defaults to 'Live Demo'
+  secondaryLinks?: SecondaryLink[]; // text-only outline links rendered with a trailing arrow
+  imageUrl?: string;             // card screenshot; falls back to "No preview" when absent
+  longDescription?: string;      // case-study paragraphs, split on "\n\n"
+  techStack?: string[];          // chips; falls back to [language] when absent
 }
 ```
 
-**`ChangelogEntry` type (defined in `src/types/changelog.ts`)**
+### Static (non-repo) project entries
 
-```typescript
-interface ChangelogEntry {
-  date: string;        // ISO date string "YYYY-MM-DD"
-  version: string;     // semver string e.g. "1.2.0"
-  summary: string;     // one-line description of the change
-}
-```
+`elCultoProject` in `src/data/project-meta.ts` is a complete card payload (`name`, `description`, `language`, `stars` plus `ProjectMeta` fields) with no `url`. `Projects.tsx` renders it directly after the API/fallback-driven cards, at `index = repos.length`, so the number badges stay contiguous (it renders as `05` with the current four featured repos). It is imported independently of `fetchFeaturedRepos` and of `fallback-projects.ts`, so it survives a GitHub API outage. Because the grid can therefore never be empty, the former "No projects to display" empty state was removed from `Projects.tsx`.
 
-The changelog is rendered as a compact timeline in a `Changelog` section on the page. Entries are listed newest-first. The section is positioned after Contact. It demonstrates continuous improvement to recruiters and visitors without requiring a blog or CMS.
+**Privacy rule**: `project-meta.ts` must never contain a private repository URL, nor internal-tool stack, tags or implementation detail. Only publicly shareable links and copy belong in this file.
 
 ### Migration strategy
 
@@ -561,16 +578,16 @@ personal-website/
 │   │   ├── sections/
 │   │   │   ├── Hero.tsx              # RSC — name, role, tagline, CTA buttons
 │   │   │   ├── About.tsx             # RSC — bio, tech stack icons
-│   │   │   ├── Projects.tsx          # RSC — fetches GitHub data, renders grid
+│   │   │   ├── Projects.tsx          # RSC — fetches GitHub data, renders grid + static entries
 │   │   │   ├── Contact.tsx           # RSC — LinkedIn, email, GitHub links
 │   │   │   └── Changelog.tsx         # RSC — compact timeline from changelog.ts
 │   │   └── ui/
-│   │       └── ProjectCard.tsx       # RSC — single repo card (shadcn/ui Card)
+│   │       └── ProjectCard.tsx       # RSC — single project card; GitHub button only when url present
 │   ├── data/
 │   │   ├── profile.ts                # Personal content: name, bio, links, etc.
 │   │   ├── featured-repos.ts         # Ordered list of repo names to display
 │   │   ├── fallback-projects.ts      # Static GitHubRepo[] snapshot for offline fallback
-│   │   ├── project-meta.ts           # Optional per-project overrides keyed by repo name
+│   │   ├── project-meta.ts           # Per-repo overrides + static elCultoProject entry
 │   │   └── changelog.ts              # Ordered ChangelogEntry[] newest-first
 │   ├── lib/
 │   │   ├── config.ts                 # ONLY file that reads process.env
@@ -578,13 +595,14 @@ personal-website/
 │   └── types/
 │       ├── profile.ts                # Profile, TechIcon interfaces
 │       ├── github.ts                 # GitHubRepo interface
-│       ├── project-meta.ts           # ProjectMeta interface
+│       ├── project-meta.ts           # ProjectMeta, SecondaryLink interfaces
 │       └── changelog.ts              # ChangelogEntry interface
 ├── tests/
 │   ├── unit/
 │   │   ├── github.test.ts            # fetchFeaturedRepos with mocked fetch + fallback
 │   │   ├── hero.test.tsx             # Hero CTA buttons render + hrefs
 │   │   ├── header.test.tsx           # Header nav links render
+│   │   ├── project-card.test.tsx     # GitHub link renders only when url present
 │   │   └── metadata.test.ts          # OG metadata fields present
 │   └── e2e/
 │       ├── layout.spec.ts            # Header and footer present
@@ -838,3 +856,19 @@ Repos with no entry in `project-meta.ts` render using raw GitHub data — the ov
 **Decision**: A compact `Changelog` RSC section at the bottom of the single page (after Contact), rendering a timeline of `ChangelogEntry` items from `src/data/changelog.ts`. Entries are ordered newest-first. The section uses a minimal timeline layout (date badge + version + one-line summary).
 
 **Consequences**: Recruiters can see that the portfolio is actively maintained. The data file (`changelog.ts`) is version-controlled and type-checked. No CMS required — the developer adds an entry by prepending to the array and pushing to main. The section is optional in terms of content: if the array is empty, the section renders nothing (or a placeholder). The `Changelog` RSC is always an RSC — no client interactivity needed.
+
+---
+
+### ADR-017: Static non-repo project entry
+**Date**: 2026-10-28 | **Status**: Accepted
+
+**Context**: SPEC-01 adds El Culto as project 05. Its repository is private, so the entry cannot come from `fetchFeaturedRepos` and must not expose a private repo URL. Until now every card was derived from a `GitHubRepo` with a required `url`, and `ProjectCard` always rendered a GitHub button.
+
+**Options considered**:
+1. Make `GitHubRepo.url` optional — rejected: the field is never actually absent on GitHub API data, so weakening the type would remove a real guarantee from `src/lib/github.ts` and its tests for the sake of one non-API entry.
+2. Add a placeholder repo to the featured/API list (or to `fallback-projects.ts`) — rejected: it would either 404 against the GitHub API or require fabricating repo data, and the fallback path is reserved for mirroring real API responses (ADR-012).
+3. A static card entry rendered directly by `Projects.tsx`, with `url` optional only at the `ProjectCard` prop boundary — chosen.
+
+**Decision**: `src/data/project-meta.ts` gains a second export, `elCultoProject`, holding the full card payload (`name`, `description`, `language`, `stars` plus `ProjectMeta` fields) and no `url`. `Projects.tsx` renders it after the API/fallback-driven cards at `index = repos.length`, keeping the number badges contiguous (it renders as `05` today). `ProjectCard`'s props become `Omit<GitHubRepo, 'url'> & ProjectMeta & { url?: string; index: number }` and the GitHub button renders only when `url` is present; `GitHubRepo.url` stays required for API data. `ProjectMeta` gains optional `primaryLinkLabel` (defaults to `'Live Demo'`) and `secondaryLinks: SecondaryLink[]` so the entry can label its primary button "Visit El Culto" and add text-only YouTube/Instagram links. Because the grid can no longer be empty, the "No projects to display" empty state was removed from `Projects.tsx`.
+
+**Consequences**: The entry is independent of `fetchFeaturedRepos` and of `fallback-projects.ts`, so it renders during a GitHub API outage. ADR-012's statement that `Projects` and `ProjectCard` are unaware of the data source is superseded for this entry only: `Projects.tsx` now holds one explicit, named static card alongside the merged API data, and adding another such project means another named export and another line in `Projects.tsx` rather than a data-file edit. Existing cards are unaffected — all new `ProjectMeta` fields are optional and default to the previous behaviour. Privacy rule carried forward: private repository URLs and internal-tool stack or implementation detail must never appear in `project-meta.ts` or anywhere else in the rendered output.

@@ -1,5 +1,40 @@
 import type { ProjectMeta } from '@/types/project-meta';
 
+// El Culto's repo is private — it cannot come from fetchFeaturedRepos (GitHub API).
+// This static entry is rendered directly by Projects.tsx, independent of the fetch
+// and of fallback-projects.ts, so it still shows during a GitHub outage.
+// No private repo URL is referenced anywhere below.
+export const elCultoProject = {
+  name: 'el-culto',
+  description:
+    'A creative project exploring curiosity, identity, art and human connection through content and cultural experiences. I built and maintain its website and am building Flow, an internal video-editing tool for the project.',
+  language: 'Creative Technology',
+  stars: 0,
+  title: 'El Culto — Cultural Platform',
+  primaryLinkLabel: 'Visit El Culto',
+  liveUrl: 'https://www.elculto.art',
+  secondaryLinks: [
+    {
+      label: 'YouTube',
+      url: 'https://www.youtube.com/@ElCulto_Official',
+      ariaLabel: 'El Culto on YouTube (opens in new tab)',
+    },
+    {
+      label: 'Instagram',
+      url: 'https://www.instagram.com/elculto_official/',
+      ariaLabel: 'El Culto on Instagram (opens in new tab)',
+    },
+  ],
+  longDescription:
+    "El Culto is a collaborative creative project and cultural community built around curiosity, identity, creativity, exploration, and human connection. It brings these ideas together through content, artistic expression, exhibitions, and other cultural experiences. The creative work belongs to the people behind the project; I'm the developer on the digital side.\n\nWebsite (live): I built and maintain elculto.art as a Next.js 15 and TypeScript application with Tailwind CSS, hosted on Vercel. It covers the manifesto, a chronicle of episodes, an exhibition with a detail page per artwork, and a contact form delivered through Resend. Page content lives in typed constants rather than a CMS, and the site is covered by Vitest unit tests and Playwright end-to-end tests.\n\nFlow (in development): Flow is a separate internal tool for El Culto's video production; its repository is private. Footage upload, proxy generation and searchable, speaker-labelled transcripts that editors can correct are working. I'm now building AI-assisted first-pass edit drafts, where the editor reviews and can override every decision. This part is not finished.\n\nStatus: the website is live and maintained. Flow is in development and is not publicly available.",
+  techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel', 'Resend', 'Vitest', 'Playwright'],
+} satisfies Omit<ProjectMeta, 'summary' | 'caseStudyUrl' | 'imageUrl'> & {
+  name: string;
+  description: string;
+  language: string;
+  stars: number;
+};
+
 export const projectMeta: Record<string, ProjectMeta> = {
   ShowFreak: {
     title: 'ShowFreak — Streaming Tracker',
