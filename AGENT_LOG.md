@@ -201,3 +201,18 @@
 **Protocol deviations**: none beyond the direct-edit handling logged earlier
 **Notes**: typecheck, unit tests, lint, build and 26/26 e2e pass.
 ---
+
+## [2026-12-16 15:49] Task: Outlined style for secondary buttons
+**Agent**: orchestrator
+**Action**: Restored the outlined button style on View Projects, Resume (hero) and GitHub (contact)
+**Why**: Owner noted they looked like plain text
+**Outcome**: complete
+**Branch**: n/a
+**Merge-target**: main (uncommitted, awaiting owner review; not pushed)
+**Scaffold-version**: 1.3.0
+**SPEC**: n/a
+**Files changed**: src/components/sections/Hero.tsx, src/components/sections/Contact.tsx
+**Arch-impact**: none
+**Protocol deviations**: none beyond the direct-edit handling logged earlier
+**Notes**: typecheck, unit tests, lint and build pass; checked at 1000px and 360px.
+---
