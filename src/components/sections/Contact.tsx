@@ -21,14 +21,13 @@ export default function Contact() {
           {/* Email */}
           <a
             href={`mailto:${profile.email}`}
-            aria-label="Email"
             className="inline-flex items-center gap-2 rounded-lg bg-foreground px-7 py-3.5 text-sm font-semibold text-background transition-opacity hover:opacity-87 no-underline"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <rect x="2" y="4" width="20" height="16" rx="2"></rect>
               <path d="m22 7-10 7L2 7"></path>
             </svg>
-            Email
+            {profile.email}
           </a>
 
           {/* LinkedIn */}
@@ -59,12 +58,6 @@ export default function Contact() {
             GitHub
           </a>
         </div>
-        <a
-          href={`mailto:${profile.email}`}
-          className="mt-4 inline-flex min-h-11 select-text items-center text-sm text-text-muted underline underline-offset-4 hover:text-text-hover"
-        >
-          {profile.email}
-        </a>
       </div>
     </section>
   );
