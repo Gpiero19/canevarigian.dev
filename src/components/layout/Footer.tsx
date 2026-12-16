@@ -11,13 +11,13 @@ export default function Footer() {
           &copy; {year} {profile.name}
         </p>
 
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-1">
           <a
             href={`https://github.com/${profile.githubUsername}`}
             aria-label="GitHub"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            className="flex h-11 w-11 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
           >
             <Github size={18} />
           </a>
@@ -26,14 +26,14 @@ export default function Footer() {
             aria-label="LinkedIn"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            className="flex h-11 w-11 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
           >
             <Linkedin size={18} />
           </a>
           <a
             href={`mailto:${profile.email}`}
             aria-label="Email"
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            className="flex h-11 w-11 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
           >
             <Mail size={18} />
           </a>

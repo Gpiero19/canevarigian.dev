@@ -2,6 +2,13 @@ import type { GitHubRepo } from '@/types/github';
 
 export const fallbackProjects: GitHubRepo[] = [
   {
+    name: 'SDD-Multi-Agent-Scaffold',
+    description: 'Spec-driven, multi-agent scaffold for Claude Code.',
+    language: 'Shell',
+    stars: 0,
+    url: 'https://github.com/Gpiero19/SDD-Multi-Agent-Scaffold',
+  },
+  {
     name: 'ShowFreak',
     description:
       'A full-stack movie & TV tracker with personalized recommendations, a personal library, and JWT auth — powered by the TMDB API.',
@@ -24,13 +31,5 @@ export const fallbackProjects: GitHubRepo[] = [
     language: 'TypeScript',
     stars: 0,
     url: 'https://github.com/Gpiero19/Music-player',
-  },
-  {
-    name: 'personal-website',
-    description:
-      'This portfolio — built with Next.js 15 App Router, React Server Components, Tailwind CSS v4, and Vitest. GitHub API integration, ISR, CI/CD, and E2E tests.',
-    language: 'TypeScript',
-    stars: 0,
-    url: 'https://github.com/Gpiero19/personal-website',
   },
 ];

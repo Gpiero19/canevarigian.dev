@@ -37,10 +37,10 @@ export default function Experience() {
                   <div className="grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-5">
                     {/* Left: date & location */}
                     <div>
-                      <p className="text-xs font-medium text-[oklch(44%_0.01_240)] leading-relaxed">
+                      <p className="text-xs font-medium text-[oklch(70%_0.01_240)] leading-relaxed">
                         {entry.period}
                       </p>
-                      <p className="text-xs text-[oklch(36%_0.01_240)] mt-0.5">
+                      <p className="text-xs text-[oklch(64%_0.01_240)] mt-0.5">
                         {entry.location}
                       </p>
                       <span
@@ -56,7 +56,7 @@ export default function Experience() {
                         <h3 className="text-base font-semibold leading-snug">
                           {entry.role}
                         </h3>
-                        <span className="text-sm text-[oklch(43%_0.01_240)]">
+                        <span className="text-sm text-[oklch(68%_0.01_240)]">
                           {entry.company}
                         </span>
                       </div>
@@ -64,13 +64,23 @@ export default function Experience() {
                         {entry.highlights.map((h, j) => (
                           <li
                             key={j}
-                            className="flex gap-2 text-sm leading-relaxed text-[oklch(50%_0.01_240)]"
+                            className="flex gap-2 text-sm leading-relaxed text-[oklch(72%_0.01_240)]"
                           >
                             <span className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-[oklch(33%_0.01_240)]" />
                             {h}
                           </li>
                         ))}
                       </ul>
+                      {entry.link && (
+                        <a
+                          href={entry.link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 inline-flex min-h-11 items-center text-sm text-text-bright underline underline-offset-4 hover:text-text-hover"
+                        >
+                          {entry.link.label} ↗
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>

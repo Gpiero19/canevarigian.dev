@@ -4,15 +4,15 @@ export const profile: Profile = {
   name: 'Gian Canevari',
   title: 'Full Stack Developer',
   tagline:
-    'I build full-stack web applications end-to-end — from database schema to deployed UI. My work ships with tests, handles edge cases, and stays fast.',
-  bio: "Full-stack developer based in Copenhagen. I transitioned into software engineering through a Python bootcamp in Berlin after a degree in industrial engineering, and have since built four production-deployed applications across the full stack — REST APIs, relational databases, React frontends, and this portfolio itself. Currently doing freelance web development and recently completed an AI automation internship working with Make.com and Claude Code.\n\nAcross those projects I've shipped JWT refresh token rotation, a genre-weighted recommendation engine, multi-level drag-and-drop with a 15-route REST API, and a Web Audio API look-ahead scheduler — backed by 106 automated tests. My engineering background means I think in systems before I write code.\n\nAvailable now for full-stack and frontend roles, remote or on-site in Copenhagen. TypeScript across the full stack, Python with Django when the work calls for it. I speak English (C1), Spanish (native), Italian, and conversational Danish.",
+    'I am an MSc student in Software Design at ITU. I build web applications in TypeScript, React, Node.js and PostgreSQL, from the database to the deployed interface.',
+  bio: 'Software developer based in Copenhagen and first-year MSc student in Software Design at ITU. I moved into software development through a Python bootcamp in Berlin, after a degree in industrial engineering. I recently completed an AI automation internship working with Make.com and Claude Code.\n\nIn my own projects I have built JWT refresh token rotation, a genre-weighted recommendation engine, and drag-and-drop with a 15-route REST API.\n\nI am looking for a part-time developer job of about 15 hours per week, as a student job or a regular part-time job, remote or on-site in Copenhagen. I can start now. I work mainly in TypeScript, and in Python with Django when the work calls for it. I speak English (C1), Spanish (native), Italian, and conversational Danish.',
   email: 'canevarigian@gmail.com',
   githubUsername: 'Gpiero19',
   linkedinUrl: 'https://www.linkedin.com/in/canevarigian/',
   resumePath: '/resume.pdf',
   siteUrl: 'https://canevarigian.dev',
   metaDescription:
-    'Gian Canevari — Full Stack Developer based in Copenhagen. Builds production web applications with TypeScript, React, Node.js, and PostgreSQL. Also works with Python, Django, and AI automation workflows. Open to remote and on-site roles.',
+    'Gian Canevari, software developer in Copenhagen and MSc student in Software Design at ITU. Looking for part-time developer work, about 15 hours per week. TypeScript, React, Node.js and PostgreSQL.',
   techStack: [
     { name: 'TypeScript', icon: 'typescript' },
     { name: 'React', icon: 'react' },
@@ -32,7 +32,7 @@ export const profile: Profile = {
     },
     {
       label: 'Database',
-      skills: ['PostgreSQL', 'MySQL', 'SQL'],
+      skills: ['PostgreSQL', 'SQL'],
     },
     {
       label: 'AI & Automation',
@@ -44,7 +44,7 @@ export const profile: Profile = {
     },
     {
       label: 'Tools',
-      skills: ['Git', 'GitHub', 'Docker', 'CI/CD', 'Vercel', 'Render', 'Azure / AWS'],
+      skills: ['Git', 'GitHub', 'CI/CD', 'Vercel', 'Render'],
     },
   ],
 };

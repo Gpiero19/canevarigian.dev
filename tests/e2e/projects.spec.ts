@@ -7,8 +7,27 @@ test('projects section renders at least one card', async ({ page }) => {
   await expect(section.locator('article').first()).toBeVisible();
 });
 
-test('project cards have GitHub links', async ({ page }) => {
+test('projects are listed in order', async ({ page }) => {
   await page.goto('/');
-  const firstCard = page.locator('section#projects article').first();
-  await expect(firstCard.getByRole('link', { name: 'View on GitHub' })).toBeVisible();
+  await expect(page.locator('section#projects article h3')).toHaveText([
+    'El Culto',
+    'FLOW',
+    'SDD Multi-Agent Scaffold',
+    /ShowFreak/,
+    /Frello/,
+    /DrumPad/,
+  ]);
+});
+
+test('scaffold case study has its own title and link preview', async ({ page }) => {
+  await page.goto('/projects/sdd-multi-agent-scaffold');
+  await expect(page).toHaveTitle(/SDD Multi-Agent Scaffold/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    /og-sdd-scaffold\.png$/,
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /\/projects\/sdd-multi-agent-scaffold$/,
+  );
 });

@@ -5,24 +5,37 @@ export interface ExperienceEntry {
   period: string;
   type: 'work' | 'education';
   highlights: string[];
+  link?: { label: string; url: string };
 }
 
 export const experiences: ExperienceEntry[] = [
   {
-    role: 'Freelance Web Developer',
-    company: 'Self-employed',
+    role: 'Co-founder and developer',
+    company: 'El Culto',
+    location: 'Copenhagen, Denmark',
+    period: 'Jun 2026 – Present',
+    type: 'work',
+    highlights: [
+      'I build the technical side of a platform where artists meet, collaborate and show their work',
+      'I work on FLOW, a private video editing assistant for the team',
+    ],
+    link: { label: 'elculto.art', url: 'https://www.elculto.art' },
+  },
+  {
+    role: 'Independent projects',
+    company: '',
     location: 'Copenhagen, Denmark',
     period: 'May 2025 – Present',
     type: 'work',
     highlights: [
-      'Building and maintaining web projects with custom backend logic, APIs, and structured content systems',
-      'Managing full deployment lifecycle — version control, CI/CD, and Vercel hosting',
-      'Working across the full stack: React frontends, Node.js APIs, and PostgreSQL databases',
+      'Personal projects that I built and deployed myself. Most of them are under Projects above.',
+      'FridgeChef: a recipe suggestion app on the Gemini API, built with the scaffold.',
     ],
+    link: { label: 'Try FridgeChef', url: 'https://fridgechef.canevarigian.dev' },
   },
   {
-    role: 'AI-Powered SEO Intern',
-    company: 'Copenhagen, Denmark',
+    role: 'AI-Powered / Programmatic SEO Intern',
+    company: 'Clerk.io',
     location: 'Copenhagen, Denmark',
     period: 'Jan 2026 – Mar 2026',
     type: 'work',
@@ -33,13 +46,25 @@ export const experiences: ExperienceEntry[] = [
     ],
   },
   {
+    role: 'MSc in Software Design',
+    company: 'IT University of Copenhagen (ITU)',
+    location: 'Copenhagen, Denmark',
+    period: 'Sep 2026 – Present',
+    type: 'education',
+    highlights: [
+      'Two-year, English-taught master\'s (2026 – 2028) covering the full development cycle: analysis, design, development, testing, and launch',
+      'Core topics: software engineering, object-oriented programming, algorithms and data structures, database design, and distributed systems',
+      'Building on an engineering background with a specialisation in software development technology, business analytics, or interaction design',
+    ],
+  },
+  {
     role: 'Python Developer Bootcamp',
     company: 'Berlin Technological Academy',
     location: 'Berlin, Germany',
     period: '2023 – 2024',
     type: 'education',
     highlights: [
-      'Python, Django REST Framework, SQL, Git/GitHub, and Docker fundamentals',
+      'Python, Django REST Framework, SQL, Git and GitHub.',
       'Transitioned from industrial engineering into software development',
     ],
   },

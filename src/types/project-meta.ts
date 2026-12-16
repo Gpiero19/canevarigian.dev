@@ -7,6 +7,8 @@ export interface SecondaryLink {
 export interface ProjectMeta {
   summary?: string;
   caseStudyUrl?: string;
+  /** Overrides the primary language reported by GitHub. */
+  language?: string | null;
   title?: string;
   liveUrl?: string;
   /** Label for the primary liveUrl button. Defaults to 'Live Demo'. */

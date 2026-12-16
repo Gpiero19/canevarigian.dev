@@ -30,3 +30,18 @@ test('footer shows copyright with current year', async ({ page }) => {
   await expect(footer).toContainText(year);
   await expect(footer).toContainText('Gian Canevari');
 });
+
+test('mobile menu is inert when closed and closes on Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const menu = page.locator('#mobile-menu');
+  const toggle = page.getByRole('button', { name: /navigation menu/ });
+  await expect(menu).toHaveAttribute('inert', '');
+  await expect(async () => {
+    if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+    await expect(menu).not.toHaveAttribute('inert', '', { timeout: 500 });
+  }).toPass();
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveAttribute('inert', '');
+  await expect(toggle).toBeFocused();
+});

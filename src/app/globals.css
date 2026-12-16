@@ -50,11 +50,11 @@
   /* === Project palette (neutral-gray OKLCH, matched to the Claude Design mockup) === */
   /* Text */
   --color-text-primary: rgb(225 220 255);
-  --color-text-secondary: oklch(56% 0.01 240);
-  --color-text-tertiary: oklch(53% 0.01 240);
-  --color-text-dim: rgb(80 70 110);
-  --color-text-muted: oklch(50% 0.01 240);
-  --color-text-subtle: oklch(30% 0.01 255);
+  --color-text-secondary: oklch(74% 0.01 240);
+  --color-text-tertiary: oklch(70% 0.01 240);
+  --color-text-dim: rgb(140 130 175);
+  --color-text-muted: oklch(68% 0.01 240);
+  --color-text-subtle: oklch(64% 0.01 255);
   --color-text-bright: oklch(84% 0.007 240);
   --color-text-hover: oklch(90% 0.005 240);
   /* Accents */
