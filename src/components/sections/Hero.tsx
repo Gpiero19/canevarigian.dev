@@ -49,7 +49,7 @@ export default function Hero() {
           </a>
           <a
             href="#projects"
-            className="inline-flex min-h-11 cursor-pointer items-center rounded-lg px-3 py-2.5 text-sm font-medium text-text-muted transition-colors hover:text-text-hover no-underline"
+            className="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-stroke px-5 py-2.5 text-sm font-medium text-text-muted transition-all duration-200 hover:bg-surface-hover hover:border-stroke-hover hover:text-text-hover no-underline"
           >
             View Projects
           </a>
@@ -57,7 +57,7 @@ export default function Hero() {
             href={process.env.NEXT_PUBLIC_RESUME_URL ?? profile.resumePath}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-text-muted transition-all duration-200 hover:bg-surface-green-faint hover:border-accent-green hover:text-accent-green no-underline"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-stroke px-5 py-2.5 text-sm font-medium text-text-muted transition-all duration-200 hover:bg-surface-green-faint hover:border-accent-green hover:text-accent-green no-underline"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path>
