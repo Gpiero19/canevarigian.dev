@@ -171,3 +171,33 @@
 **Protocol deviations**: none beyond the direct-edit handling logged earlier
 **Notes**: typecheck, unit tests, lint and build pass.
 ---
+
+## [2026-12-16 15:27] Task: List all independent projects in Experience
+**Agent**: orchestrator
+**Action**: Added one line per personal project to the Independent projects entry
+**Why**: Owner noted only FridgeChef was named for that period
+**Outcome**: complete
+**Branch**: n/a
+**Merge-target**: n/a (uncommitted, awaiting owner review; not pushed, not deployed)
+**Scaffold-version**: 1.3.0
+**SPEC**: n/a
+**Files changed**: src/data/experience.ts
+**Arch-impact**: none
+**Protocol deviations**: none beyond the direct-edit handling logged earlier
+**Notes**: typecheck, unit tests, lint and build pass.
+---
+
+## [2026-12-16 15:40] Task: Email address as the contact button
+**Agent**: orchestrator
+**Action**: Merged the Email button and the address line into one mailto button showing the address
+**Why**: Owner found the two redundant and approved the change
+**Outcome**: complete
+**Branch**: n/a
+**Merge-target**: main (committed locally, not pushed, not deployed)
+**Scaffold-version**: 1.3.0
+**SPEC**: n/a
+**Files changed**: src/components/sections/Contact.tsx, tests/e2e/contact.spec.ts
+**Arch-impact**: none
+**Protocol deviations**: none beyond the direct-edit handling logged earlier
+**Notes**: typecheck, unit tests, lint, build and 26/26 e2e pass.
+---
