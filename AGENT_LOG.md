@@ -111,3 +111,63 @@
 **Arch-impact**: New static (non-repo) project entry pattern and optional ProjectCard url; architect-agent re-invoked and ADR-017 appended before merge.
 **Notes**: Open items: no screenshot yet (card shows "No preview" until public/assets/el-culto.* is added and imageUrl set); coverage tooling missing; pre-existing e2e 'View on GitHub' mismatch; next@15.5.19 CVEs. Playwright e2e was not run.
 ---
+
+## [2026-12-16 14:24] Task: Part-time positioning and scaffold case study
+**Agent**: orchestrator
+**Action**: Owner-approved direct edits (no SPEC): part-time availability copy, six-project order with FLOW and SDD scaffold, scaffold case study page with link preview, Independent projects and Clerk.io entries, Docker removed, preview images, tests updated
+**Why**: Owner approved a file-level plan in session and asked to review before anything goes live
+**Outcome**: complete
+**Branch**: n/a
+**Merge-target**: n/a (uncommitted, awaiting owner review; not pushed, not deployed)
+**Scaffold-version**: 1.3.0
+**SPEC**: n/a
+**Files changed**: src/, tests/e2e/hero.spec.ts, tests/e2e/projects.spec.ts, public/og-image.png, public/og-sdd-scaffold.png, public/assets/flow.png, public/assets/sdd-scaffold.png
+**Arch-impact**: new static route /projects/sdd-multi-agent-scaffold; ARCHITECTURE.md not updated
+**Protocol deviations**: task/test/security/review agents not run; the request was handled as ordinary edits under the skill's activation clause
+**Notes**: typecheck, lint, build pass; 19/19 unit tests; 24/24 e2e (installed Chrome via temporary config).
+---
+
+## [2026-12-16 14:46] Task: FLOW card screenshot
+**Agent**: orchestrator
+**Action**: Replaced the FLOW placeholder image with a 16:9 crop of the owner-supplied screenshot of the tool
+**Why**: Owner request
+**Outcome**: complete
+**Branch**: n/a
+**Merge-target**: n/a (uncommitted, awaiting owner review; not pushed, not deployed)
+**Scaffold-version**: 1.3.0
+**SPEC**: n/a
+**Files changed**: public/assets/flow-tool.png, src/data/project-meta.ts
+**Arch-impact**: none
+**Protocol deviations**: none beyond the direct-edit handling logged in the previous entry
+**Notes**: typecheck, unit tests, lint and build pass. Impeccable skill was requested but is not installed; nothing was installed.
+---
+
+## [2026-12-16 15:12] Task: Critique fixes (P1 and P2)
+**Agent**: orchestrator
+**Action**: Email-first hero and contact, contact block on the case study, mobile menu accessibility, clickable project images, El Culto experience entry, corrected DrumPad and ShowFreak claims, removed unsupported skills, new project images
+**Why**: Owner chose "All P1 and P2" after a design critique
+**Outcome**: complete
+**Branch**: n/a
+**Merge-target**: n/a (uncommitted, awaiting owner review; not pushed, not deployed)
+**Scaffold-version**: 1.3.0
+**SPEC**: n/a
+**Files changed**: src/, tests/e2e/layout.spec.ts, public/assets/{drumpad,sdd-pipeline,frello-16x9}.png
+**Arch-impact**: none
+**Protocol deviations**: none beyond the direct-edit handling logged earlier
+**Notes**: typecheck, lint, build pass; 19/19 unit, 26/26 e2e. Skipped: own contribution to FLOW (needs owner facts; owner asked for purpose only).
+---
+
+## [2026-12-16 15:20] Task: FLOW origin and El Culto start date
+**Agent**: orchestrator
+**Action**: Added the owner's account of why FLOW was started to its card; set El Culto start to Jun 2026
+**Why**: Owner supplied both facts
+**Outcome**: complete
+**Branch**: n/a
+**Merge-target**: n/a (uncommitted, awaiting owner review; not pushed, not deployed)
+**Scaffold-version**: 1.3.0
+**SPEC**: n/a
+**Files changed**: src/data/project-meta.ts, src/data/experience.ts
+**Arch-impact**: none
+**Protocol deviations**: none beyond the direct-edit handling logged earlier
+**Notes**: typecheck, unit tests, lint and build pass.
+---
