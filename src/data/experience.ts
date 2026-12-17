@@ -28,7 +28,7 @@ export const experiences: ExperienceEntry[] = [
     period: 'May 2025 – Present',
     type: 'work',
     highlights: [
-      'Personal projects that I built and deployed myself:',
+      'Personal projects that I built myself.',
       'SDD Multi-Agent Scaffold: six agents for Claude Code, published on GitHub',
       'ShowFreak: a streaming tracker with personal recommendations',
       'Frello: a Kanban board with a guest mode',

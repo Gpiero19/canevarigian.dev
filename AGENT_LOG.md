@@ -216,3 +216,18 @@
 **Protocol deviations**: none beyond the direct-edit handling logged earlier
 **Notes**: typecheck, unit tests, lint and build pass; checked at 1000px and 360px.
 ---
+
+## [2026-12-17] Task: Reword independent projects intro
+**Agent**: orchestrator
+**Action**: Changed the Independent projects intro line to "Personal projects that I built myself."
+**Why**: Owner requested the wording
+**Outcome**: complete
+**Branch**: n/a
+**Merge-target**: main (commit and push requested by owner)
+**Scaffold-version**: 1.3.0
+**SPEC**: n/a
+**Files changed**: src/data/experience.ts
+**Arch-impact**: none
+**Protocol deviations**: direct edit, copy-only change
+**Notes**: none
+---
